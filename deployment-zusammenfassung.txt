@@ -1,0 +1,43 @@
+DEPLOYMENT-ZUSAMMENFASSUNG — Asteroids
+=======================================
+
+Datum: 15. Mai 2026
+Live-URL: https://tobiasfranke189.github.io/asteroids/
+GitHub-Repo: https://github.com/tobiasfranke189/asteroids
+
+
+WAS WIR EINGERICHTET HABEN
+---------------------------
+
+.gitignore
+  Schützt vor versehentlich hochgeladenen Secrets (Passwörter, API-Keys).
+  Dateien wie .env werden von Git automatisch ignoriert.
+
+SSH-Key (~/.ssh/id_ed25519)
+  Sichere Anmeldung bei GitHub ohne Passwort.
+  Privater Key bleibt auf dem Mac, öffentlicher Key ist bei GitHub hinterlegt.
+
+Git-Repository
+  Versionskontrolle — jede Änderung am Code wird nachverfolgbar gespeichert.
+
+GitHub Pages
+  Kostenloses Hosting direkt aus dem GitHub-Repository.
+  Wird automatisch aktualisiert wenn du neuen Code pushst.
+
+
+SPIEL AKTUALISIEREN (3 Befehle)
+--------------------------------
+
+  git add index.html
+  git commit -m "Kurze Beschreibung der Änderung"
+  git push
+
+GitHub Pages aktualisiert sich danach automatisch (~1 Minute).
+
+
+SECRETS-REGEL
+-------------
+
+Passwörter und API-Keys gehören NIEMALS in den Code.
+Stattdessen: in eine .env-Datei schreiben — die steht in .gitignore
+und wird niemals auf GitHub hochgeladen.
