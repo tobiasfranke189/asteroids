@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Security Review — Asteroids</title>
+<style>
+  body { background: #1a1a1a; color: #d4d4d4; font-family: monospace; padding: 2rem; max-width: 800px; margin: 0 auto; line-height: 1.7; }
+  h1   { color: #ffffff; border-bottom: 1px solid #444; padding-bottom: .5rem; }
+  h2   { color: #aaaaaa; margin-top: 2rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; }
+  .ok      { color: #4ec94e; font-weight: bold; }
+  .warn    { color: #f0a500; }
+  .critical{ color: #e03c3c; font-weight: bold; }
+  .meta    { color: #888; font-size: .9rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: .5rem; }
+  td    { padding: .3rem .8rem .3rem 0; vertical-align: top; }
+  td:first-child { white-space: nowrap; color: #ffffff; min-width: 220px; }
+  ul { padding-left: 1.2rem; margin: .4rem 0; }
+  li { margin: .2rem 0; }
+</style>
+</head>
+<body>
+
+<h1>Security Review — Asteroids</h1>
+<p class="meta">Datum: 15. Mai 2026</p>
+<p>Gesamtbewertung: <span class="ok">&#10003; SICHER</span></p>
+
+<h2>Kritische Befunde <span class="ok">(keine — alles sauber)</span></h2>
+<p class="ok">&#10003; Es wurden keinerlei Secrets, API-Keys, Passwörter oder Tokens gefunden.</p>
+
+<h2>Geprüfte Dateien</h2>
+<table>
+  <tr><td>index.html</td><td>Reiner Spiel-Code (Canvas, Web Audio, localStorage). Keine Netzwerk-Calls, keine fetch/XMLHttpRequest, keine eingebetteten Credentials.</td></tr>
+  <tr><td>.gitignore</td><td>Korrekt konfiguriert: .env, .env.local, .DS_Store, node_modules/ werden ignoriert.</td></tr>
+  <tr><td>CLAUDE.md</td><td>Architektur-Doku — keine sensiblen Daten.</td></tr>
+  <tr><td>deployment-zusammenfassung.txt</td><td>Enthält nur öffentlichen GitHub-Pfad und Live-URL — kein Key-Material.</td></tr>
+  <tr><td>Git-getrackte Dateien</td><td>Nur bekannte Dateien — keine .env, kein Key-Material im Repo.</td></tr>
+</table>
+
+<h2>Hinweise <span class="meta">(niedrige Priorität)</span></h2>
+<ul>
+  <li><span class="warn">localStorage (index.html:416)</span> — wird nur via ctx.fillText gerendert, kein Risiko. Achtung falls jemals auf innerHTML umgestellt wird.</li>
+  <li><span class="warn">Content Security Policy fehlt</span> — optional als zusätzliche Schutzschicht ergänzbar. Kein akuter Handlungsbedarf.</li>
+  <li><span class="warn">GitHub-Username in deployment-zusammenfassung.txt</span> — öffentlich sichtbar, kein Secret.</li>
+</ul>
+
+<h2>Positive Aspekte</h2>
+<ul>
+  <li class="ok">&#10003; Saubere .gitignore mit explizitem Secrets-Schutz</li>
+  <li class="ok">&#10003; Keine externen Abhängigkeiten → keine Supply-Chain-Risiken</li>
+  <li class="ok">&#10003; Keine Netzwerk-Aufrufe → nichts kann nach außen lecken</li>
+  <li class="ok">&#10003; Kein eval(), Function(), innerHTML mit dynamischem Input → kein XSS</li>
+  <li class="ok">&#10003; SSH-Key statt HTTPS-Passwort für GitHub-Auth</li>
+</ul>
+
+</body>
+</html>
