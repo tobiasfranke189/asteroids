@@ -1,0 +1,14 @@
+# Umgebungsvariablen / Secrets — niemals committen!
+.env
+.env.local
+.env.*.local
+
+# macOS-Systemdateien
+.DS_Store
+
+# Editor-Ordner
+.vscode/
+.idea/
+
+# Node (falls du später npm-Pakete hinzufügst)
+node_modules/
